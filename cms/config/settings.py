@@ -5,11 +5,19 @@ Edit DB_* values to match your local MySQL setup.
 """
 
 # ---------------- Database connection ----------------
-DB_HOST = "localhost"
-DB_PORT = 3306
-DB_USER = "root"
-DB_PASSWORD = "Abhi2003"   # <-- change this
-DB_NAME = "clinic_db"
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()  # reads .env in the project root, if present
+
+# ---------------- Database connection ----------------
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = int(os.getenv("DB_PORT", "3306"))
+DB_USER = os.getenv("DB_USER", "root")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "")
+DB_NAME = os.getenv("DB_NAME", "clinic_db")
+
 
 # ---------------- ID prefixes ----------------
 ID_PREFIX_DOCTOR = "DOC"

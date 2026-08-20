@@ -5,10 +5,10 @@ Login prompt + role-based routing. This is what main.py calls.
 
 import getpass
 
+from config.settings import APP_NAME
 from services.auth_service import login
 from utils.exceptions import AuthenticationError, CMSBaseException
 from utils.logger import get_logger
-from config.settings import APP_NAME
 
 logger = get_logger(__name__)
 
